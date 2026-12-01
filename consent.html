@@ -2456,6 +2456,40 @@ footer a {
     margin-left: 0
   }
 }
+/* Шапка на телефоне и планшете: имя слева, справа только меню; «Связаться» — последняя строка меню */
+.menu .m-cta {
+  display: none
+}
+@media (max-width:859px) {
+  .nav .menu {
+    margin-left: auto
+  }
+  .nav-in>.btn {
+    display: none
+  }
+  .menu .m-cta {
+    display: block;
+    margin-top: 6px
+  }
+  .menu ul .m-cta a {
+    display: flex;
+    color: #fff;
+    border-radius: 999px
+  }
+}
+@media (max-width:859px) and (hover:hover) {
+  .menu ul .m-cta a:hover {
+    background: #262b38
+  }
+}
+@media (max-width:420px) {
+  .lname {
+    display: grid
+  }
+  .lname small {
+    display: none
+  }
+}
 @supports (corner-shape:squircle) {
   :root {
     --r-xl: 60px;
@@ -3784,6 +3818,8 @@ try {
         </li> <li><a href="/#cases">Кейсы</a>
         </li> <li><a href="/#process">Процесс</a>
         </li> <li><a href="/#about">Обо мне</a>
+        </li>
+        <li class="m-cta"><a class="btn btn-ink" href="/#contact">Связаться</a>
         </li>
       </ul>
     </details>
