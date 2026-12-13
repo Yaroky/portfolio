@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "stats.json"
 # Ролики на /links: их просмотры собираются вместе с подписчиками.
 # Просмотры рилсов Instagram без входа недоступны, они вписаны в links.html вручную
-SHORTS = ["v6yxLOy_-Cs", "zNzwDKlmW8c", "Yr-RgcI3F-4"]
-TIKTOK_VIDEOS = ["7698254210139294990", "7698613052366687501", "7698602476861263118"]
+SHORTS = ["tADMZt8KEjw", "v6yxLOy_-Cs", "ZnbVfGalcOw"]
+TIKTOK_VIDEOS = ["7698254210139294990", "7700957050943147278", "7698602476861263118"]
 UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/130.0 Safari/537.36")
 
