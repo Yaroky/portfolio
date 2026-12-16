@@ -3728,6 +3728,8 @@ try {
       })
     });
   });
+  /* функция Yandex Cloud, которая отправляет заявку на почту */
+  var LEAD_URL = 'https://functions.yandexcloud.net/d4ek816f4ion1invnoc9';
   var form = document.getElementById('lead'),
     msg = document.getElementById('form-msg'),
     box = form.closest('.contact');
@@ -3914,23 +3916,20 @@ try {
       timer = setTimeout(function() {
         if (ctrl) ctrl.abort()
       }, 7000);
-    fetch('https://formsubmit.co/ajax/' + 'yaroslav.alekhno@yaroky.ru', {
+    fetch(LEAD_URL, {
         method: 'POST',
         signal: ctrl ? ctrl.signal : undefined,
+        /* text/plain, чтобы браузер не делал предварительный OPTIONS-запрос */
         headers: {
-          'Content-Type': 'application/json',
-          'Accept': 'application/json'
+          'Content-Type': 'text/plain;charset=UTF-8'
         },
         body: JSON.stringify({
           _honey: (form.elements._honey || {}).value || '',
-          _subject: subj,
-          _template: 'box',
-          _captcha: 'false',
-          'Имя': d.name,
-          'Контакт': d.contact,
-          'Роль': d.role,
-          'Сообщение': d.message,
-          'Согласие на обработку ПДн': 'дано ' + new Date().toLocaleString('ru-RU') + ', текст: https://yaroslavalekhno.ru/consent'
+          name: d.name,
+          contact: d.contact,
+          role: d.role,
+          message: d.message,
+          consent: 'дано ' + new Date().toLocaleString('ru-RU') + ', текст: https://yaroslavalekhno.ru/consent'
         })
       })
       .then(function(r) {
