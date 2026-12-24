@@ -4171,7 +4171,7 @@ form .btn {
 }
 .rz-hint {
   margin-top: 16px;
-  font-size: var(--t-xs);
+  font-size: var(--t-s);
   color: var(--ink-2)
 }
 @media (max-width:420px) {
@@ -4283,8 +4283,16 @@ form .btn {
   #criteria .dec {
     grid-row: span 2;
     grid-template-rows: subgrid;
-    row-gap: 10px
+    row-gap: 4px
   }
+  #criteria .dec b {
+    align-self: end
+  }
+}
+
+/* заголовок карточки критерия ближе к описанию */
+#criteria .dec {
+  gap: 4px
 }
 
 </style>
