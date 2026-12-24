@@ -3724,6 +3724,42 @@ figcaption {
     ym(113735231, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
 <!-- /Yandex.Metrika counter -->
+<style>
+/* hero-align: таблица справа стоит по центру заголовка и описания, кнопка «назад» над ними не в счёт.
+   Строки: «назад», пустая гибкая, заголовок, описание, пустая гибкая. Если таблица выше текста, лишнее делится поровну */
+@media (min-width:980px) {
+  .c-hero {
+    column-gap: 48px;
+    row-gap: 0;
+    grid-template-rows: auto 1fr auto auto 1fr;
+    align-items: start
+  }
+  .c-hero-copy {
+    display: contents
+  }
+  .c-hero-copy > * {
+    grid-column: 1;
+    margin: 0
+  }
+  .c-hero-copy > .crumb {
+    grid-row: 1;
+    justify-self: start;
+    margin-bottom: 22px
+  }
+  .c-hero-copy > :nth-child(2) {
+    grid-row: 3
+  }
+  .c-hero-copy > :nth-child(3) {
+    grid-row: 4;
+    margin-top: 22px
+  }
+  .c-hero > .inspector {
+    grid-column: 2;
+    grid-row: 2 / 6;
+    align-self: center
+  }
+}
+</style>
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/113735231" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
