@@ -3193,87 +3193,6 @@ main:focus {
     ym(113735231, 'init', {ssr:true, webvisor:true, clickmap:true, ecommerce:"dataLayer", referrer: document.referrer, url: location.href, accurateTrackBounce:true, trackLinks:true});
 </script>
 <!-- /Yandex.Metrika counter -->
-<style>
-/* тизер стены разборов на главной: заметнее строк «концепты / пет-проекты», но тише кейсов */
-.rzt {
-  display: grid;
-  gap: 24px;
-  align-items: center;
-  background: var(--surface);
-  border-radius: var(--r-l);
-  padding: var(--pad);
-  color: var(--ink);
-  text-decoration: none;
-  overflow: hidden
-}
-@media (min-width:760px) {
-  .rzt {
-    grid-template-columns: 1fr 300px;
-    padding: var(--pad-l)
-  }
-}
-.rzt-copy {
-  display: grid;
-  gap: 10px;
-  justify-items: start
-}
-.rzt-copy h2 {
-  margin: 0 0 4px
-}
-.rzt-copy p:not(.kicker) {
-  margin: 0;
-  color: var(--ink-2);
-  max-width: 56ch
-}
-.rzt-copy .btn {
-  margin-top: 6px
-}
-.rzt-shots {
-  position: relative;
-  height: 170px
-}
-.rzt-shots img {
-  position: absolute;
-  width: 230px;
-  height: auto;
-  aspect-ratio: 16/10;
-  object-fit: cover;
-  object-position: top;
-  border-radius: 12px;
-  box-shadow: 0 8px 24px rgba(12, 15, 22, .16);
-  transition: transform .3s ease-out
-}
-.rzt-shots img:first-child {
-  left: 0;
-  top: 0;
-  rotate: -4deg
-}
-.rzt-shots img:last-child {
-  right: 0;
-  bottom: 0;
-  rotate: 3deg
-}
-.rzt:hover .rzt-shots img:first-child {
-  transform: translate(-4px, -3px)
-}
-.rzt:hover .rzt-shots img:last-child {
-  transform: translate(4px, 3px)
-}
-@media (max-width:759px) {
-  .rzt-shots {
-    height: 150px;
-    max-width: 320px
-  }
-  .rzt-shots img {
-    width: 200px
-  }
-}
-@media (prefers-reduced-motion:reduce) {
-  .rzt-shots img {
-    transition: none
-  }
-}
-</style>
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/113735231" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
@@ -3483,21 +3402,6 @@ try {
     <p>Мои пет-проекты: сайты, игры и&nbsp;даже VR. Придумываю всякое разное вместе с&nbsp;AI.</p>
     <a class="btn btn-line" href="/pet-projects">Смотреть пет-проекты</a>
   </div>
-</section>
-
-<!-- ══════════ Стена разборов: тизер ══════════ -->
-<section class="wrap rzt-sec" aria-labelledby="rzt-h">
-  <a class="rzt" href="/razbor">
-    <div class="rzt-copy">
-      <h2 id="rzt-h">Стена разборов</h2>
-      <p>Разбираю сайты подписчиков в&nbsp;коротких видео: что мешает клиенту написать, оценки по&nbsp;пяти критериям и&nbsp;каким сайт стал после разбора.</p>
-      <span class="btn btn-line">Смотреть разборы</span>
-    </div>
-    <div class="rzt-shots" aria-hidden="true">
-      <img src="/img/razbor/thestartmachine-before.webp" alt="" width="1000" height="625" loading="lazy" decoding="async">
-      <img src="/img/razbor/f54-before.webp" alt="" width="1200" height="750" loading="lazy" decoding="async">
-    </div>
-  </a>
 </section>
 
 <!-- ══════════ Как проходит работа ══════════ -->
