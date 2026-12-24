@@ -4169,11 +4169,6 @@ form .btn {
   min-height: 40px;
   padding: 0 16px
 }
-.rz-hint {
-  margin-top: 16px;
-  font-size: var(--t-s);
-  color: var(--ink-2)
-}
 @media (max-width:420px) {
   .crit div {
     grid-template-columns: 112px 1fr 24px;
@@ -4273,27 +4268,7 @@ form .btn {
   }
 }
 
-/* критерии в один ряд по пять на широком экране */
-@media (min-width:1100px) {
-  #criteria .decs {
-    grid-template-columns: repeat(5, 1fr);
-    grid-template-rows: auto auto
-  }
-  /* заголовки в одной строке сетки: если «Мобильная версия» переносится, описания всё равно начинаются на одной высоте */
-  #criteria .dec {
-    grid-row: span 2;
-    grid-template-rows: subgrid;
-    row-gap: 4px
-  }
-  #criteria .dec b {
-    align-self: end
-  }
-}
 
-/* заголовок карточки критерия ближе к описанию */
-#criteria .dec {
-  gap: 4px
-}
 
 </style>
 </head>
@@ -4437,31 +4412,6 @@ try {
       </div>
     </article>
   </div>
-</section>
-<!-- ══════════ Критерии ══════════ -->
-<section class="wrap rz-sec" id="criteria" aria-labelledby="criteria-h">
-  <div class="sec-head">
-    <h2 id="criteria-h">Как оцениваю</h2>
-    <p>Пять критериев, каждый от&nbsp;1 до&nbsp;10. Общая оценка — среднее по&nbsp;всем пяти.</p>
-  </div>
-  <div class="decs">
-    <article class="dec"><b>Первый экран</b>
-      <p>Смотрю, успевает&nbsp;ли человек за&nbsp;первые секунды понять, куда попал и&nbsp;что ему здесь предлагают.</p>
-    </article>
-    <article class="dec"><b>Доверие</b>
-      <p>Смотрю, есть&nbsp;ли на&nbsp;сайте то, что убеждает: работы, отзывы, цены, люди за&nbsp;компанией.</p>
-    </article>
-    <article class="dec"><b>Путь до&nbsp;заявки</b>
-      <p>Прохожу путь клиента от&nbsp;первого экрана до&nbsp;отправки заявки и&nbsp;смотрю, где он может сдаться.</p>
-    </article>
-    <article class="dec"><b>Визуал</b>
-      <p>Смотрю, помогает&nbsp;ли дизайн читать и&nbsp;понимать страницу или спорит с&nbsp;содержанием.</p>
-    </article>
-    <article class="dec"><b>Мобильная версия</b>
-      <p>Открываю сайт с&nbsp;телефона и&nbsp;проверяю, так&nbsp;же&nbsp;ли с&nbsp;ним удобно, как с&nbsp;компьютера.</p>
-    </article>
-  </div>
-  <p class="rz-hint">Нужен подробный разбор без публикации? Это <a href="/ux-audit">UX-аудит</a>: список правок по&nbsp;приоритету, от&nbsp;5&nbsp;000&nbsp;₽.</p>
 </section>
 
 <dialog class="rz-player" id="rz-player" aria-label="Видео разбора">
