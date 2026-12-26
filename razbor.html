@@ -4270,6 +4270,18 @@ form .btn {
 
 
 
+/* подсказка под полем «Ссылка на сайт» */
+.rz-site-hint {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--t-xs);
+  line-height: 1.4;
+  color: #c2361f
+}
+.rz-site-hint:empty {
+  display: none
+}
+
 </style>
 </head>
 <body>
@@ -4432,7 +4444,7 @@ try {
       <div hidden data-k="Откуда пришёл"><input type="hidden" id="f-visit" value="неизвестно"></div>
       <!-- общий скрипт формы ждёт эти поля; здесь имени, контакта и текста нет, поэтому они скрыты и не проверяются -->
       <div hidden><input id="f-name" value="—"><input id="f-contact" value="—"><small id="contact-hint"></small><textarea id="f-task" maxlength="1000"></textarea><span id="task-count"></span></div>
-      <label class="field" for="f-site" data-k="Сайт">Ссылка на&nbsp;сайт<input id="f-site" name="site" type="url" inputmode="url" autocomplete="url" placeholder="https://"></label>
+      <label class="field" for="f-site" data-k="Сайт">Ссылка на&nbsp;сайт<input id="f-site" name="site" type="url" inputmode="url" autocomplete="url" placeholder="https://" aria-describedby="site-hint"><small class="rz-site-hint" id="site-hint" aria-live="polite"></small></label>
       <fieldset class="opts src" data-k="Откуда узнали"><legend>Откуда узнали обо мне</legend>
         <div><input type="radio" name="source" id="src-0" value="TikTok"><label for="src-0">TikTok</label><input type="radio" name="source" id="src-1" value="Telegram"><label for="src-1">Telegram</label><input type="radio" name="source" id="src-2" value="YouTube"><label for="src-2">YouTube</label><input type="radio" name="source" id="src-4" value="Поиск"><label for="src-4">Поиск</label><input type="radio" name="source" id="src-5" value="Другое"><label for="src-5">Другое</label><input class="src-other" id="src-other" name="source_other" placeholder="Напишите, где именно" aria-label="Где вы обо мне узнали">
         </div>
@@ -4678,6 +4690,7 @@ try {
       if (el.classList.contains('src') && document.getElementById('src-5').checked) return !!document.getElementById('src-other').value.trim();
       return true
     }
+    if (el.dataset.k === 'Сайт') return siteCheck(el.querySelector('input').value).ok;
     if (el.dataset.k === 'Задача') return taskOk();
     return !!el.querySelector('input,textarea').value.trim()
   }
@@ -5228,6 +5241,34 @@ document.querySelectorAll('.rz-card .rz-seg').forEach(function(seg) {
   v.addEventListener('ended', function() {
     if (window.ym) ym(113735231, 'reachGoal', 'razbor_watched', {site: cur})
   });
+})();
+</script>
+<script>
+/* поле «Ссылка на сайт»: только https:// и адрес с доменной зоной (.ru, .com…) */
+function siteCheck(v) {
+  v = (v || '').trim();
+  if (!v) return {ok: false, msg: 'Вставьте ссылку на сайт, например https://example.ru'};
+  if (/\s/.test(v)) return {ok: false, msg: 'В ссылке не должно быть пробелов'};
+  if (/^http:\/\//i.test(v)) return {ok: false, msg: 'Ссылка должна начинаться с https://'};
+  if (!/^https:\/\//i.test(v)) return {ok: false, msg: 'Добавьте https:// в начале: https://' + v.replace(/^\/+/, '')};
+  var host = v.replace(/^https:\/\//i, '').split(/[\/?#]/)[0].replace(/:\d+$/, '');
+  if (!/^([a-zа-яё0-9]([a-zа-яё0-9-]*[a-zа-яё0-9])?\.)+[a-zа-яё]{2,}$/i.test(host))
+    return {ok: false, msg: 'Не хватает доменной зоны в конце: .ru, .com, .рф и так далее'};
+  return {ok: true, msg: ''};
+}
+(function() {
+  var inp = document.getElementById('f-site'), hint = document.getElementById('site-hint'), form = document.getElementById('lead');
+  if (!inp || !hint) return;
+  var touched = false;
+  function show(force) {
+    var v = inp.value.trim();
+    if (!v && !force) { hint.textContent = ''; return }
+    var r = siteCheck(v);
+    hint.textContent = r.ok ? '' : r.msg;
+  }
+  inp.addEventListener('blur', function() { touched = true; show(false) });
+  inp.addEventListener('input', function() { if (touched || hint.textContent) show(false) });
+  form.addEventListener('submit', function() { touched = true; show(true) });
 })();
 </script>
 </body>
