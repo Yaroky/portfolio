@@ -3265,6 +3265,58 @@ main:focus {
   }
 }
 </style>
+<style>
+/* squircle-controls: кнопки, варианты в формах, переключатели и шапка — суперэллипсы, как карточки и поля.
+   Радиус около 0.42 высоты, как у полей ввода (22px при высоте 52). Без поддержки corner-shape остаются капсулами */
+@supports (corner-shape:squircle) {
+  .btn,
+  .copy,
+  .opts label,
+  .seg,
+  .seg label,
+  .nav-in,
+  .nav ul a,
+  .menu ul .m-cta a,
+  .status,
+  .tags span,
+  .rz-seg,
+  .rz-seg button,
+  .rz-close {
+    corner-shape: squircle
+  }
+  .btn,
+  .menu ul .m-cta a {
+    border-radius: 20px
+  }
+  .copy,
+  .opts label,
+  .seg label,
+  .rz-close {
+    border-radius: 18px
+  }
+  .seg {
+    border-radius: 22px
+  }
+  .nav-in {
+    border-radius: 26px
+  }
+  .nav ul a {
+    border-radius: 16px
+  }
+  .status {
+    border-radius: 15px
+  }
+  .tags span {
+    border-radius: 14px
+  }
+  .rz-seg {
+    border-radius: 16px
+  }
+  .rz-seg button {
+    border-radius: 13px
+  }
+}
+</style>
 </head>
 <body>
 <noscript><div><img src="https://mc.yandex.ru/watch/113735231" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
