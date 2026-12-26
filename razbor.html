@@ -4424,31 +4424,19 @@ try {
   <div class="contact" data-role="client">
     <div>
       <h2 id="contact-h">Пришлите сайт на разбор</h2>
-      <p class="sub">Беру в ролики сайты, на которых есть что показать. Если ваш не попадёт в видео, всё равно отвечу коротко, что бы я поправил первым.</p>
-      <div class="ch">
-        <div><span><small>Почта</small><a href="mailto:yaroslav.alekhno@yaroky.ru" class="em" style="padding:0;background:none;display:inline">yaroslav.alekhno<wbr>@yaroky.ru</a></span><button class="copy" type="button" id="copy" aria-label="Скопировать почту" title="Скопировать почту"><svg class="ic i-copy" viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4.5A1.5 1.5 0 0 1 3 13.5v-9A1.5 1.5 0 0 1 4.5 3h9A1.5 1.5 0 0 1 15 4.5V5"/></svg><svg class="ic i-done" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
-        </div>
-      </div>
+      <p class="sub">Беру в ролики сайты, на которых есть что показать.</p>
     </div>
     <form id="lead" data-form="razbor" novalidate>
       <input class="hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div hidden data-k="Форма"><input type="hidden" value="Стена разборов (/razbor)"></div>
       <div hidden data-k="Откуда пришёл"><input type="hidden" id="f-visit" value="неизвестно"></div>
+      <!-- общий скрипт формы ждёт эти поля; здесь имени, контакта и текста нет, поэтому они скрыты и не проверяются -->
+      <div hidden><input id="f-name" value="—"><input id="f-contact" value="—"><small id="contact-hint"></small><textarea id="f-task" maxlength="1000"></textarea><span id="task-count"></span></div>
       <label class="field" for="f-site" data-k="Сайт">Ссылка на&nbsp;сайт<input id="f-site" name="site" type="url" inputmode="url" autocomplete="url" placeholder="https://"></label>
-      <div class="row2">
-        <label class="field" for="f-name" data-k="Имя">Имя<input id="f-name" name="name" autocomplete="name" placeholder="Анна"></label>
-        <label class="field" for="f-contact" data-k="Контакт"><span>Почта</span><input id="f-contact" name="contact" type="email" inputmode="email" autocomplete="email" placeholder="name@mail.ru" required aria-describedby="contact-hint form-msg"><small class="field-hint" id="contact-hint" aria-live="polite"></small></label>
-      </div>
-      <label class="field" for="f-task" data-k="Задача">Что смущает в&nbsp;сайте<textarea id="f-task" name="task" maxlength="1000" aria-describedby="task-count" placeholder="Например: мало заявок, не нравится первый экран, не понимаю, что поправить"></textarea><span class="count" id="task-count">0 / 10</span></label>
-      <fieldset class="opts" data-k="Формат"><legend>Можно показать сайт в&nbsp;видео?</legend>
-        <div><input type="radio" name="fmt" id="fmt-0" value="Да, можно в видео и на стене" checked><label for="fmt-0">Да, в&nbsp;видео и&nbsp;на&nbsp;стене</label><input type="radio" name="fmt" id="fmt-1" value="Нет, только ответ лично"><label for="fmt-1">Нет, ответьте лично</label>
-        </div>
-      </fieldset>
       <fieldset class="opts src" data-k="Откуда узнали"><legend>Откуда узнали обо мне</legend>
-        <div><input type="radio" name="source" id="src-0" value="TikTok"><label for="src-0">TikTok</label><input type="radio" name="source" id="src-1" value="Telegram"><label for="src-1">Telegram</label><input type="radio" name="source" id="src-2" value="YouTube"><label for="src-2">YouTube</label><input type="radio" name="source" id="src-3" value="ВКонтакте"><label for="src-3">ВКонтакте</label><input type="radio" name="source" id="src-4" value="Поиск"><label for="src-4">Поиск</label><input type="radio" name="source" id="src-5" value="Другое"><label for="src-5">Другое</label><input class="src-other" id="src-other" name="source_other" placeholder="Напишите, где именно" aria-label="Где вы обо мне узнали">
+        <div><input type="radio" name="source" id="src-0" value="TikTok"><label for="src-0">TikTok</label><input type="radio" name="source" id="src-1" value="Telegram"><label for="src-1">Telegram</label><input type="radio" name="source" id="src-2" value="YouTube"><label for="src-2">YouTube</label><input type="radio" name="source" id="src-4" value="Поиск"><label for="src-4">Поиск</label><input type="radio" name="source" id="src-5" value="Другое"><label for="src-5">Другое</label><input class="src-other" id="src-other" name="source_other" placeholder="Напишите, где именно" aria-label="Где вы обо мне узнали">
         </div>
       </fieldset>
-      <label class="agree" for="f-consent"><input type="checkbox" id="f-consent" name="consent" required><span>Даю <a href="/consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. Подробнее — в <a href="/privacy" target="_blank" rel="noopener">политике конфиденциальности</a>.</span></label>
       <button class="btn btn-ink" type="submit"><span data-for="client">Отправить на разбор</span></button>
       <p class="form-note" id="form-msg" role="status"></p>
     </form>
@@ -4760,7 +4748,7 @@ try {
   function done() {
     busy(false);
     msg.className = 'form-note ok';
-    msg.textContent = 'Сайт отправлен.' + ' Посмотрю и\u00a0напишу, попал\u00a0ли он в\u00a0ролик.';
+    msg.textContent = 'Сайт отправлен.' + ' Если возьму его в\u00a0ролик, он появится на\u00a0этой стене.';
     form.reset();
     updCount(false);
     box.dataset.role = 'client'
@@ -4824,7 +4812,7 @@ try {
           contact: d.contact,
           role: d.role,
           message: d.message,
-          consent: 'дано ' + new Date().toLocaleString('ru-RU') + ', текст: https://yaroslavalekhno.ru/consent'
+          consent: 'не требуется: форма не собирает персональные данные'
         })
       })
       .then(function(r) {
