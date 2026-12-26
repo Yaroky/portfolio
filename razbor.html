@@ -4437,6 +4437,7 @@ try {
         <div><input type="radio" name="source" id="src-0" value="TikTok"><label for="src-0">TikTok</label><input type="radio" name="source" id="src-1" value="Telegram"><label for="src-1">Telegram</label><input type="radio" name="source" id="src-2" value="YouTube"><label for="src-2">YouTube</label><input type="radio" name="source" id="src-4" value="Поиск"><label for="src-4">Поиск</label><input type="radio" name="source" id="src-5" value="Другое"><label for="src-5">Другое</label><input class="src-other" id="src-other" name="source_other" placeholder="Напишите, где именно" aria-label="Где вы обо мне узнали">
         </div>
       </fieldset>
+      <label class="agree" for="f-consent"><input type="checkbox" id="f-consent" name="consent" required><span>Даю <a href="/consent" target="_blank" rel="noopener">согласие на обработку персональных данных</a>. Подробнее — в <a href="/privacy" target="_blank" rel="noopener">политике конфиденциальности</a>.</span></label>
       <button class="btn btn-ink" type="submit"><span data-for="client">Отправить на разбор</span></button>
       <p class="form-note" id="form-msg" role="status"></p>
     </form>
@@ -4812,7 +4813,7 @@ try {
           contact: d.contact,
           role: d.role,
           message: d.message,
-          consent: 'не требуется: форма не собирает персональные данные'
+          consent: 'дано ' + new Date().toLocaleString('ru-RU') + ', текст: https://yaroslavalekhno.ru/consent'
         })
       })
       .then(function(r) {
