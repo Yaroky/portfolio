@@ -4171,7 +4171,7 @@ form .btn {
 }
 @media (max-width:420px) {
   .crit div {
-    grid-template-columns: 112px 1fr 24px;
+    grid-template-columns: 132px 1fr 24px;
     gap: 10px
   }
   .score {
@@ -4280,6 +4280,15 @@ form .btn {
 }
 .rz-site-hint:empty {
   display: none
+}
+
+/* подписи критериев в одну строку; переносы в пунктах и вердикте ровные, без хвоста в одно-два слова */
+.crit dt {
+  white-space: nowrap
+}
+.found li,
+.verdict {
+  text-wrap: balance
 }
 
 </style>
