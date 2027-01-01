@@ -1,27 +1,27 @@
 {
   "telegram": {
-    "followers": 99
+    "followers": 100
   },
   "youtube": {
-    "followers": 194,
+    "followers": 197,
     "v6yxLOy_-Cs": 2400,
     "tADMZt8KEjw": 2629,
     "ZnbVfGalcOw": 2238
   },
   "tiktok": {
     "followers": 17800,
-    "likes": 743700,
-    "videos": 129,
+    "likes": 744200,
+    "videos": 130,
     "7698254210139294990": 1800000,
-    "7698602476861263118": 587000,
-    "7700957050943147278": 775500
+    "7698602476861263118": 587100,
+    "7700957050943147278": 775600
   },
   "twitch": {
-    "followers": 13
+    "followers": 12
   },
   "instagram": {
     "followers": 2646,
     "posts": 85
   },
-  "updated": "2026-12-31"
+  "updated": "2027-01-01"
 }
